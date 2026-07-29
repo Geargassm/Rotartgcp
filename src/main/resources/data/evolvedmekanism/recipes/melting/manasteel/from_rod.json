@@ -1,21 +1,25 @@
 {
-    "type": "evolvedmekanism:melting",
-    "input": {
-        "ingredient": {
-            "tag": "forge:rods/manasteel"
-        }
+  "type": "evolvedmekanism:melting",
+  "input": {
+    "ingredient": {
+      "tag": "forge:rods/manasteel"
+    }
+  },
+  "output": {
+    "tag": "forge:molten_manasteel",
+    "amount": 45
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "botania"
     },
-    "output": {
-        "tag": "forge:molten_manasteel",
-        "amount": 45
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:rods/manasteel"
-            }
-        }
-    ]
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:rods/manasteel"
+      }
+    }
+  ]
 }

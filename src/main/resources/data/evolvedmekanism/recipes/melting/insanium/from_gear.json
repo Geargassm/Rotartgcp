@@ -1,21 +1,25 @@
 {
-    "type": "evolvedmekanism:melting",
-    "input": {
-        "ingredient": {
-            "tag": "forge:gears/insanium"
-        }
+  "type": "evolvedmekanism:melting",
+  "input": {
+    "ingredient": {
+      "tag": "forge:gears/insanium"
+    }
+  },
+  "output": {
+    "tag": "forge:molten_insanium",
+    "amount": 360
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagradditions"
     },
-    "output": {
-        "tag": "forge:molten_insanium",
-        "amount": 360
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:gears/insanium"
-            }
-        }
-    ]
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:gears/insanium"
+      }
+    }
+  ]
 }

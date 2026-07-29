@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_prosperity",
-        "evolvedmekanism:flowing_molten_prosperity"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_prosperity",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_prosperity",
+      "required": false
+    }
+  ]
 }

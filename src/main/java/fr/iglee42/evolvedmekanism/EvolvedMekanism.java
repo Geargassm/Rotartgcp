@@ -12,13 +12,16 @@ import fr.iglee42.evolvedmekanism.registries.*;
 import fr.iglee42.evolvedmekanism.tiers.EMAlloyTier;
 import mekanism.api.text.EnumColor;
 import mekanism.common.tags.MekanismTags;
-import mekanism.tools.client.ShieldTextures;
 import mekanism.tools.common.MekanismTools;
 import mekanism.tools.common.MobEquipmentHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Tiers;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.TierSortingRegistry;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.slf4j.Logger;
+
+import java.util.List;
 
 import com.mojang.logging.LogUtils;
 
@@ -111,7 +114,7 @@ public class EvolvedMekanism {
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.addListener(this::serverStopped);
 
-        if (ModsCompats.MEKANISMTOOLS.isLoaded()) MinecraftForge.EVENT_BUS.addListener(EMMobEquipmentHelper::onLivingSpecialSpawn);
+        // Keep mob auto-equipping off for this pack; the gear itself is registered below.
 
         versionNumber = new Version(ModLoadingContext.get().getActiveContainer());
         packetHandler = new EMPacketHandler();
@@ -130,10 +133,7 @@ public class EvolvedMekanism {
 
         if (ModsCompats.MEKANISMTOOLS.isLoaded()) {
             EMToolsItems.register(modEventBus);
-            if (FMLEnvironment.dist == Dist.CLIENT) {
-                modEventBus.register(new EMToolsClientRegistration());
-                ((InitializableEnum) (Object) ShieldTextures.OSMIUM).evolvedmekanism$initNewValues();
-            }
+            if (FMLEnvironment.dist == Dist.CLIENT) modEventBus.register(new EMToolsClientRegistration());
         }
     }
 
@@ -175,9 +175,27 @@ public class EvolvedMekanism {
         packetHandler.initialize();
         event.enqueueWork(() -> {
             EMTags.init();
-            if (ModsCompats.MEKANISMTOOLS.isLoaded()) EMToolsTags.init();
+            if (ModsCompats.MEKANISMTOOLS.isLoaded()) {
+                EMToolsTags.init();
+                registerToolTiers();
+            }
             BuildCommand.register("apt", EvolvedMekanismLang.APT, new EMBuilders.APTBuilder());
         });
+    }
+
+    private void registerToolTiers() {
+        if (!TierSortingRegistry.isTierSorted(EMToolsConfig.tools.refinedRedstone)) {
+            TierSortingRegistry.registerTier(EMToolsConfig.tools.refinedRedstone, rl("refined_redstone"),
+                    List.of(Tiers.IRON), List.of(Tiers.DIAMOND));
+        }
+        if (!TierSortingRegistry.isTierSorted(EMToolsConfig.tools.betterGold)) {
+            TierSortingRegistry.registerTier(EMToolsConfig.tools.betterGold, rl("better_gold"),
+                    List.of(Tiers.DIAMOND), List.of(Tiers.NETHERITE));
+        }
+        if (!TierSortingRegistry.isTierSorted(EMToolsConfig.tools.plaslitherite)) {
+            TierSortingRegistry.registerTier(EMToolsConfig.tools.plaslitherite, rl("plaslitherite"),
+                    List.of(Tiers.NETHERITE), List.of());
+        }
     }
 
     public static ResourceLocation rl(String path) {

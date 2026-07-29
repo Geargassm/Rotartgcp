@@ -1,21 +1,25 @@
 {
-    "type": "evolvedmekanism:melting",
-    "input": {
-        "ingredient": {
-            "tag": "forge:plates/prudentium"
-        }
+  "type": "evolvedmekanism:melting",
+  "input": {
+    "ingredient": {
+      "tag": "forge:plates/prudentium"
+    }
+  },
+  "output": {
+    "tag": "forge:molten_prudentium",
+    "amount": 90
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
     },
-    "output": {
-        "tag": "forge:molten_prudentium",
-        "amount": 90
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:plates/prudentium"
-            }
-        }
-    ]
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:plates/prudentium"
+      }
+    }
+  ]
 }

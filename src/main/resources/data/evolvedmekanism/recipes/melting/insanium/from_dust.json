@@ -1,21 +1,25 @@
 {
-    "type": "evolvedmekanism:melting",
-    "input": {
-        "ingredient": {
-            "tag": "forge:dusts/insanium"
-        }
+  "type": "evolvedmekanism:melting",
+  "input": {
+    "ingredient": {
+      "tag": "forge:dusts/insanium"
+    }
+  },
+  "output": {
+    "tag": "forge:molten_insanium",
+    "amount": 90
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagradditions"
     },
-    "output": {
-        "tag": "forge:molten_insanium",
-        "amount": 90
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:dusts/insanium"
-            }
-        }
-    ]
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:dusts/insanium"
+      }
+    }
+  ]
 }

@@ -1,29 +1,33 @@
 {
-    "type": "evolvedmekanism:solidifying",
-    "duration": 20,
-    "itemInput": {
-        "ingredient": {
-            "item": "evolvedmekanism:mold_coin"
-        }
+  "type": "evolvedmekanism:solidifying",
+  "duration": 20,
+  "itemInput": {
+    "ingredient": {
+      "item": "evolvedmekanism:mold_coin"
+    }
+  },
+  "fluidInput": {
+    "tag": "forge:molten_awakened_supremium",
+    "amount": 30
+  },
+  "extraInput": {
+    "fluid": "mekanism:oxygen",
+    "amount": 30
+  },
+  "output": {
+    "tag": "forge:coins/awakened_supremium"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagradditions"
     },
-    "fluidInput": {
-        "tag": "forge:molten_awakened_supremium",
-        "amount": 30
-    },
-    "extraInput": {
-        "fluid": "mekanism:oxygen",
-        "amount": 30
-    },
-    "output": {
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
         "tag": "forge:coins/awakened_supremium"
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:coins/awakened_supremium"
-            }
-        }
-    ]
+      }
+    }
+  ]
 }

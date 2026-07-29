@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_inferium",
-        "evolvedmekanism:flowing_molten_inferium"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_inferium",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_inferium",
+      "required": false
+    }
+  ]
 }

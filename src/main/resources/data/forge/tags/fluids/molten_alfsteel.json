@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_alfsteel",
-        "evolvedmekanism:flowing_molten_alfsteel"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_alfsteel",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_alfsteel",
+      "required": false
+    }
+  ]
 }

@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_supremium",
-        "evolvedmekanism:flowing_molten_supremium"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_supremium",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_supremium",
+      "required": false
+    }
+  ]
 }

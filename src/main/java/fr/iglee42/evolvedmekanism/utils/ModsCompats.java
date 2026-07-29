@@ -12,7 +12,9 @@ public enum ModsCompats {
     MEKANISMGENERATORS("tiles.TileEntitySolarGeneratorMixin",
             "tiles.TileEntityAdvancedSolarGeneratorMixin","items.GenItemTierInstallerMixin"),
 
-    MEKANISMTOOLS("client.ShieldTexturesMixin","client.ToolsRenderMekanismShieldItemMixin");
+    MEKANISMTOOLS("client.ShieldTexturesMixin", "client.ToolsRenderMekanismShieldItemMixin"),
+
+    SOPHISTICATEDBACKPACKS("compat.SophisticatedBackpackItemMixin");
     private final String[] mixinClasses;
 
     ModsCompats(String... mixinClasses) {

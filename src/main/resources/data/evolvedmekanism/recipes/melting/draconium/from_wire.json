@@ -1,21 +1,25 @@
 {
-    "type": "evolvedmekanism:melting",
-    "input": {
-        "ingredient": {
-            "tag": "forge:wires/draconium"
-        }
+  "type": "evolvedmekanism:melting",
+  "input": {
+    "ingredient": {
+      "tag": "forge:wires/draconium"
+    }
+  },
+  "output": {
+    "tag": "forge:molten_draconium",
+    "amount": 45
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "draconicevolution"
     },
-    "output": {
-        "tag": "forge:molten_draconium",
-        "amount": 45
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:wires/draconium"
-            }
-        }
-    ]
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:wires/draconium"
+      }
+    }
+  ]
 }

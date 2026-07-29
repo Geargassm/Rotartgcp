@@ -1,29 +1,33 @@
 {
-    "type": "evolvedmekanism:solidifying",
-    "duration": 20,
-    "itemInput": {
-        "ingredient": {
-            "item": "evolvedmekanism:mold_coin"
-        }
+  "type": "evolvedmekanism:solidifying",
+  "duration": 20,
+  "itemInput": {
+    "ingredient": {
+      "item": "evolvedmekanism:mold_coin"
+    }
+  },
+  "fluidInput": {
+    "tag": "forge:molten_gaiasteel",
+    "amount": 30
+  },
+  "extraInput": {
+    "fluid": "mekanism:oxygen",
+    "amount": 30
+  },
+  "output": {
+    "tag": "forge:coins/gaiasteel"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mythicbotany"
     },
-    "fluidInput": {
-        "tag": "forge:molten_gaiasteel",
-        "amount": 30
-    },
-    "extraInput": {
-        "fluid": "mekanism:oxygen",
-        "amount": 30
-    },
-    "output": {
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
         "tag": "forge:coins/gaiasteel"
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:coins/gaiasteel"
-            }
-        }
-    ]
+      }
+    }
+  ]
 }

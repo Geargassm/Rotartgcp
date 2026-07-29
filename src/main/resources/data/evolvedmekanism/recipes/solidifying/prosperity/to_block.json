@@ -1,29 +1,33 @@
 {
-    "type": "evolvedmekanism:solidifying",
-    "duration": 540,
-    "itemInput": {
-        "ingredient": {
-            "item": "evolvedmekanism:mold_storage_block"
-        }
+  "type": "evolvedmekanism:solidifying",
+  "duration": 540,
+  "itemInput": {
+    "ingredient": {
+      "item": "evolvedmekanism:mold_storage_block"
+    }
+  },
+  "fluidInput": {
+    "tag": "forge:molten_prosperity",
+    "amount": 810
+  },
+  "extraInput": {
+    "fluid": "mekanism:oxygen",
+    "amount": 810
+  },
+  "output": {
+    "tag": "forge:storage_blocks/prosperity_ingot"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
     },
-    "fluidInput": {
-        "tag": "forge:molten_prosperity",
-        "amount": 810
-    },
-    "extraInput": {
-        "fluid": "mekanism:oxygen",
-        "amount": 810
-    },
-    "output": {
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
         "tag": "forge:storage_blocks/prosperity_ingot"
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:storage_blocks/prosperity_ingot"
-            }
-        }
-    ]
+      }
+    }
+  ]
 }

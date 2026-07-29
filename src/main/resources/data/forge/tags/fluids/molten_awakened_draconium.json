@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_awakened_draconium",
-        "evolvedmekanism:flowing_molten_awakened_draconium"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_awakened_draconium",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_awakened_draconium",
+      "required": false
+    }
+  ]
 }

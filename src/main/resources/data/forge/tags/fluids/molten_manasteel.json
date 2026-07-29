@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_manasteel",
-        "evolvedmekanism:flowing_molten_manasteel"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_manasteel",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_manasteel",
+      "required": false
+    }
+  ]
 }

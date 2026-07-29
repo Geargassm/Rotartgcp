@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.datafixers.util.Pair;
 import fr.iglee42.emtools.client.EMShieldTextures;
 import fr.iglee42.emtools.registries.EMToolsItems;
+import fr.iglee42.evolvedmekanism.interfaces.InitializableEnum;
 import mekanism.api.NBTConstants;
 import mekanism.common.Mekanism;
 import mekanism.common.util.RegistryUtils;
@@ -37,6 +38,7 @@ public class ToolsRenderMekanismShieldItemMixin {
     @Inject(method = "renderByItem", at = @At("HEAD"),cancellable = true)
     private void em$changeForEmShields(ItemStack stack, ItemDisplayContext displayContext, PoseStack matrix, MultiBufferSource renderer, int light, int overlayLight, CallbackInfo ci){
         if (stack.is(EMToolsItems.PLASLITHERITE_SHIELD.asItem()) || stack.is(EMToolsItems.BETTER_GOLD_SHIELD.asItem())|| stack.is(EMToolsItems.REFINED_REDSTONE_SHIELD.asItem())){
+            ((InitializableEnum) (Object) ShieldTextures.OSMIUM).evolvedmekanism$initNewValues();
             Item item = stack.getItem();
             ShieldTextures textures;
             if (item == EMToolsItems.PLASLITHERITE_SHIELD.asItem()) {

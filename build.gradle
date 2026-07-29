@@ -193,6 +193,43 @@ dependencies {
 // When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
 // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
 tasks.named('processResources', ProcessResources).configure {
+    exclude 'data/evolvedmekanism/recipes/melting/noctis/**'
+    exclude 'data/evolvedmekanism/recipes/solidifying/noctis/**'
+    [
+            'alfsteel', 'manasteel', 'terrasteel', 'elementium', 'gaiasteel',
+            'prosperity', 'soulium', 'inferium', 'prudentium', 'tertium', 'imperium', 'supremium', 'awakened_supremium', 'insanium',
+            'draconium', 'awakened_draconium', 'neutronium', 'infinity'
+    ].each { material ->
+        exclude "data/evolvedmekanism/recipes/melting/${material}/**"
+        exclude "data/evolvedmekanism/recipes/solidifying/${material}/**"
+        exclude "data/forge/tags/fluids/molten_${material}.json"
+    }
+    exclude 'data/evolvedmekanism/recipes/processing/noctis_rozuli/**'
+    exclude 'data/evolvedmekanism/recipes/lunar_generators/**'
+    exclude 'data/evolvedmekanism/recipes/lunar_neutron_activator.json'
+    exclude 'data/evolvedmekanism/recipes/upgrade/lunar.json'
+    exclude 'data/evolvedmekanism/recipes/enriching/dye/pink.json'
+    exclude 'data/evolvedmekanism/recipes/pigment_extracting/flower/pink.json'
+    exclude 'data/evolvedmekanism/recipes/pink_dye.json'
+    exclude 'data/evolvedmekanism/recipes/nucleosynthesizing/noctis_block.json'
+    exclude 'data/evolvedmekanism/loot_tables/blocks/*lunar*.json'
+    exclude 'data/evolvedmekanism/loot_tables/blocks/*noctis*.json'
+    exclude 'data/forge/tags/blocks/ores_in_ground/stone.json'
+    exclude 'data/forge/tags/blocks/ores_in_ground/deepslate.json'
+    exclude 'assets/evolvedmekanism/blockstates/*lunar*.json'
+    exclude 'assets/evolvedmekanism/blockstates/*noctis*.json'
+    exclude 'assets/evolvedmekanism/blockstates/molten_noctis.json'
+    exclude 'assets/evolvedmekanism/models/**/*lunar*.json'
+    exclude 'assets/evolvedmekanism/models/**/*noctis*.json'
+    exclude 'assets/evolvedmekanism/models/block/moltens/noctis.json'
+    exclude 'assets/evolvedmekanism/textures/**/*lunar*'
+    exclude 'assets/evolvedmekanism/textures/**/*noctis*'
+    exclude 'assets/evolvedmekanism/textures/block/models/lunar_generators/**'
+    exclude 'assets/mekanismtools/textures/**/*noctis*'
+    exclude 'data/forge/tags/fluids/molten_noctis.json'
+    exclude 'data/forge/tags/**/noctis*.json'
+    exclude 'data/forge/tags/**/noctis_rozuli.json'
+
     var replaceProperties = [minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
                              forge_version       : forge_version, forge_version_range: forge_version_range,
                              loader_version_range: loader_version_range,

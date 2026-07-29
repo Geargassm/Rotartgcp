@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_gaiasteel",
-        "evolvedmekanism:flowing_molten_gaiasteel"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_gaiasteel",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_gaiasteel",
+      "required": false
+    }
+  ]
 }

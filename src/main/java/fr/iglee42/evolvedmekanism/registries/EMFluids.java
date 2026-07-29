@@ -14,6 +14,8 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraftforge.fluids.ForgeFlowingFluid.Flowing;
 import net.minecraftforge.fluids.ForgeFlowingFluid.Source;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.loading.LoadingModList;
 
 public class EMFluids {
 
@@ -89,11 +91,11 @@ public class EMFluids {
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_GRAPHITE = registerMolten("graphite",0xFF1E1A21);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_LUDICRITE = registerMolten("ludicrite",0xFFE744C9);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_HELLFORGED = registerMolten("hellforged",0xFFA4E2D7);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_MANASTEEL = registerMolten("manasteel",0xFF67B9EE);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_TERRASTEEL = registerMolten("terrasteel",0xFF6AE862);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_ELEMENTIUM = registerMolten("elementium",0xFFE084A5);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_ALFSTEEL = registerMolten("alfsteel",0xFFFFB500);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_GAIASTEEL = registerMolten("gaiasteel",0xFFE56166);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_MANASTEEL = registerCompatMolten("botania","manasteel",0xFF67B9EE);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_TERRASTEEL = registerCompatMolten("botania","terrasteel",0xFF6AE862);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_ELEMENTIUM = registerCompatMolten("botania","elementium",0xFFE084A5);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_ALFSTEEL = registerCompatMolten("mythicbotany","alfsteel",0xFFFFB500);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_GAIASTEEL = registerCompatMolten("mythicbotany","gaiasteel",0xFFE56166);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_COPPER_ALLOY = registerMolten("copper_alloy",0xFFC89A3F);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_ENERGETIC_ALLOY = registerMolten("energetic_alloy",0xFFFACE6A);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_VIBRANT_ALLOY = registerMolten("vibrant_alloy",0xFFE9FE77);
@@ -106,15 +108,15 @@ public class EMFluids {
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_PINK_SLIME = registerMolten("pink_slime",0xFFE7CAE2);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_BETTER_GOLD = registerMolten("better_gold",0xFFFCF046);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_PLASLITHERITE = registerMolten("plaslitherite",0xFF626869);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_PROSPERITY = registerMolten("prosperity",0xFFE0FEFE);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_SOULIUM = registerMolten("soulium",0xFF8C563C);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_INFERIUM = registerMolten("inferium",0xFF94B200);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_PRUDENTIUM = registerMolten("prudentium",0xFF00AD1A);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_TERTIUM = registerMolten("tertium",0xFFD84800);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_IMPERIUM = registerMolten("imperium",0xFF0085DD);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_SUPREMIUM = registerMolten("supremium",0xFFD30000);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_AWAKENED_SUPREMIUM = registerMolten("awakened_supremium",0xFFD37B00);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_INSANIUM = registerMolten("insanium",0xFF7100B2);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_PROSPERITY = registerCompatMolten("mysticalagriculture","prosperity",0xFFE0FEFE);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_SOULIUM = registerCompatMolten("mysticalagradditions","soulium",0xFF8C563C);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_INFERIUM = registerCompatMolten("mysticalagriculture","inferium",0xFF94B200);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_PRUDENTIUM = registerCompatMolten("mysticalagriculture","prudentium",0xFF00AD1A);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_TERTIUM = registerCompatMolten("mysticalagriculture","tertium",0xFFD84800);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_IMPERIUM = registerCompatMolten("mysticalagriculture","imperium",0xFF0085DD);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_SUPREMIUM = registerCompatMolten("mysticalagriculture","supremium",0xFFD30000);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_AWAKENED_SUPREMIUM = registerCompatMolten("mysticalagradditions","awakened_supremium",0xFFD37B00);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_INSANIUM = registerCompatMolten("mysticalagradditions","insanium",0xFF7100B2);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_ORNIUM = registerMolten("ornium",0xFF442655);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_LIGHTIUM = registerMolten("lightium",0xFF8CB0CA);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_TORNIUM = registerMolten("tornium",0xFF4E4E4E);
@@ -124,7 +126,7 @@ public class EMFluids {
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_LITHIUM = registerMolten("lithium",0xFFC6B6AA);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_THORIUM = registerMolten("thorium",0xFF33337F);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_MAGNESIUM = registerMolten("magnesium",0xFFD8B3D4);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_NEUTRONIUM = registerMolten("neutronium",0xFF1B1625);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_NEUTRONIUM = registerCompatMolten("avaritia","neutronium",0xFF1B1625);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_TITANIUM = registerMolten("titanium",0xFF88737F);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_MANGANESE = registerMolten("manganese",0xFFB7BCF1);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_IRIDIUM = registerMolten("iridium",0xFFC2B4C2);
@@ -135,8 +137,8 @@ public class EMFluids {
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_MELODIUM = registerMolten("melodium",0xFFFFCAE4);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_STELLARIUM = registerMolten("stellarium",0xFFCBD6D6);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_FLUX = registerMolten("flux",0xFFF7E16B);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_DRACONIUM = registerMolten("draconium",0xFF986AC4);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_AWAKENED_DRACONIUM = registerMolten("awakened_draconium",0xFFFF9C00);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_DRACONIUM = registerCompatMolten("draconicevolution","draconium",0xFF986AC4);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_AWAKENED_DRACONIUM = registerCompatMolten("draconicevolution","awakened_draconium",0xFFFF9C00);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_BLACK_IRON = registerMolten("black_iron",0xFF585858);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_REDSTONE_INGOT = registerMolten("redstone_ingot",0xFFAA0F01);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_ENHANCED_REDSTONE_INGOT = registerMolten("enhanced_redstone_ingot",0xFFAA4701);
@@ -144,7 +146,7 @@ public class EMFluids {
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_ENHANCED_ENDER_INGOT = registerMolten("enhanced_ender_ingot",0xFF117382);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_CRYSTALTINE = registerMolten("crystaltine",0xFF9CDFFC);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_THE_ULTIMATE = registerMolten("the_ultimate",0xFFF6F6F6);
-    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_INFINITY = registerMolten("infinity",0xFF6DCFF9);
+    public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_INFINITY = registerCompatMolten("avaritia","infinity",0xFF6DCFF9);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_CHORIUM = registerMolten("chorium",0xFFA47CA4);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_SENTRITE = registerMolten("sentrite",0xFF747477);
     public static final FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> MOLTEN_COMPRESSED_IRON = registerMolten("compressed_iron",0xFF66625E);
@@ -161,5 +163,18 @@ public class EMFluids {
 
     private static FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> registerMolten(String name,int color){
         return FLUIDS.register("molten_" + name, properties -> properties.tint(color).texture(EvolvedMekanism.rl("block/molten_still"),EvolvedMekanism.rl("block/molten_flowing")).renderOverlay(EvolvedMekanism.rl("block/molten_still")));
+    }
+
+    private static FluidRegistryObject<MekanismFluidType, Source, Flowing, LiquidBlock, BucketItem> registerCompatMolten(String modId, String name, int color) {
+        return isModLoaded(modId) ? registerMolten(name, color) : null;
+    }
+
+    private static boolean isModLoaded(String modId) {
+        ModList modList = ModList.get();
+        if (modList != null) {
+            return modList.isLoaded(modId);
+        }
+        LoadingModList loadingModList = LoadingModList.get();
+        return loadingModList != null && loadingModList.getMods().stream().anyMatch(mod -> mod.getModId().equals(modId));
     }
 }

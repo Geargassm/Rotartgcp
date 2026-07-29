@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_imperium",
-        "evolvedmekanism:flowing_molten_imperium"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_imperium",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_imperium",
+      "required": false
+    }
+  ]
 }

@@ -1,29 +1,33 @@
 {
-    "type": "evolvedmekanism:solidifying",
-    "duration": 60,
-    "itemInput": {
-        "ingredient": {
-            "item": "evolvedmekanism:mold_ingot"
-        }
+  "type": "evolvedmekanism:solidifying",
+  "duration": 60,
+  "itemInput": {
+    "ingredient": {
+      "item": "evolvedmekanism:mold_ingot"
+    }
+  },
+  "fluidInput": {
+    "tag": "forge:molten_imperium",
+    "amount": 90
+  },
+  "extraInput": {
+    "fluid": "mekanism:oxygen",
+    "amount": 90
+  },
+  "output": {
+    "tag": "forge:ingots/imperium"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
     },
-    "fluidInput": {
-        "tag": "forge:molten_imperium",
-        "amount": 90
-    },
-    "extraInput": {
-        "fluid": "mekanism:oxygen",
-        "amount": 90
-    },
-    "output": {
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
         "tag": "forge:ingots/imperium"
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:ingots/imperium"
-            }
-        }
-    ]
+      }
+    }
+  ]
 }

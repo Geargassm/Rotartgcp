@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_infinity",
-        "evolvedmekanism:flowing_molten_infinity"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_infinity",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_infinity",
+      "required": false
+    }
+  ]
 }

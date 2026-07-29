@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_prudentium",
-        "evolvedmekanism:flowing_molten_prudentium"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_prudentium",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_prudentium",
+      "required": false
+    }
+  ]
 }

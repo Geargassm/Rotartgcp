@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_soulium",
-        "evolvedmekanism:flowing_molten_soulium"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_soulium",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_soulium",
+      "required": false
+    }
+  ]
 }

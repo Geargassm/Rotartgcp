@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_terrasteel",
-        "evolvedmekanism:flowing_molten_terrasteel"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_terrasteel",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_terrasteel",
+      "required": false
+    }
+  ]
 }

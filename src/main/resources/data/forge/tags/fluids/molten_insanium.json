@@ -1,6 +1,12 @@
 {
-    "values": [
-        "evolvedmekanism:molten_insanium",
-        "evolvedmekanism:flowing_molten_insanium"
-    ]
+  "values": [
+    {
+      "id": "evolvedmekanism:molten_insanium",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:flowing_molten_insanium",
+      "required": false
+    }
+  ]
 }

@@ -2,8 +2,11 @@ package fr.iglee42.evolvedmekanism.jei;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import fr.iglee42.evolvedmekanism.EvolvedMekanism;
 import fr.iglee42.evolvedmekanism.jei.categories.APTRecipeCategory;
@@ -47,7 +50,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.fluids.FluidStack;
@@ -64,7 +67,6 @@ public class EMJEI implements IModPlugin {
     public static final MekanismJEIRecipeType<ItemStackGasToItemStackRecipe> APT = new MekanismJEIRecipeType<>(EMItems.BETTER_GOLD_INGOT, ItemStackGasToItemStackRecipe.class);
     public static final MekanismJEIRecipeType<ItemStackToFluidRecipe> MELTING = new MekanismJEIRecipeType<>(EMBlocks.MELTER, ItemStackToFluidRecipe.class);
     public static final MekanismJEIRecipeType<SolidificationRecipe> SOLIDIFICATION = new MekanismJEIRecipeType<>(EMBlocks.SOLIDIFIER, SolidificationRecipe.class);
-
 
     private static final IIngredientSubtypeInterpreter<ItemStack> MEKANISM_NBT_INTERPRETER = (stack, context) -> {
         if (context == UidContext.Ingredient && stack.hasTag()) {
@@ -188,9 +190,14 @@ public class EMJEI implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registry) {
         List<FluidStack> fluidsToRemove = new ArrayList<>();
         List<ItemStack> itemsToRemove = new ArrayList<>();
+        Set<net.minecraft.world.level.material.Fluid> meltingFluids = EMRecipeType.MELTING.getRecipes(null).stream()
+                .map(r -> r.getOutput(ItemStack.EMPTY).getRawFluid())
+                .collect(Collectors.toSet());
+        List<SolidificationRecipe> solidificationRecipes = EMRecipeType.SOLIDIFICATION.getRecipes(null);
+
         EMFluids.FLUIDS.getAllFluids().forEach(ro->{
-            boolean hasMelting = EMRecipeType.MELTING.getRecipes(null).stream().anyMatch(r->r.getOutput(ItemStack.EMPTY).getRawFluid().equals(ro.getFluid()));
-            boolean hasSolidifying = EMRecipeType.SOLIDIFICATION.getRecipes(null).stream().anyMatch(r->r.getInputFluid().test(new FluidStack(ro.getFluid(), (int) r.getInputFluid().getNeededAmount(new FluidStack(ro.getFluid(),1)))));
+            boolean hasMelting = meltingFluids.contains(ro.getFluid());
+            boolean hasSolidifying = solidificationRecipes.stream().anyMatch(r->r.getInputFluid().test(new FluidStack(ro.getFluid(), (int) r.getInputFluid().getNeededAmount(new FluidStack(ro.getFluid(),1)))));
             if (!hasMelting && !hasSolidifying){
                 fluidsToRemove.add(ro.getFluidStack(1000));
                 itemsToRemove.add(ro.getFluid().getBucket().getDefaultInstance());
@@ -205,9 +212,10 @@ public class EMJEI implements IModPlugin {
                 itemsToRemove.add(new ItemStack(b.getBlock()));
             }
         });
+        Set<Item> usedSolidifierMolds = new HashSet<>();
+        solidificationRecipes.forEach(r -> r.getInputSolid().getRepresentations().forEach(s -> usedSolidifierMolds.add(s.getItem())));
         EMItems.ITEMS.getAllItems().stream().filter(i->i.getRegistryName().getPath().startsWith("mold_")).forEach(m->{
-            boolean used = EMRecipeType.SOLIDIFICATION.getRecipes(null).stream().anyMatch(r->r.getInputSolid().getRepresentations().stream().anyMatch(s->s.getItem().equals(m.asItem())));
-            if (!used) itemsToRemove.add(new ItemStack(m.asItem()));
+            if (!usedSolidifierMolds.contains(m.asItem())) itemsToRemove.add(new ItemStack(m.asItem()));
         });
         registry.getIngredientManager().removeIngredientsAtRuntime(ForgeTypes.FLUID_STACK,fluidsToRemove);
         registry.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK,itemsToRemove);

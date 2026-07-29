@@ -1,29 +1,33 @@
 {
-    "type": "evolvedmekanism:solidifying",
-    "duration": 60,
-    "itemInput": {
-        "ingredient": {
-            "item": "evolvedmekanism:mold_plate"
-        }
+  "type": "evolvedmekanism:solidifying",
+  "duration": 60,
+  "itemInput": {
+    "ingredient": {
+      "item": "evolvedmekanism:mold_plate"
+    }
+  },
+  "fluidInput": {
+    "tag": "forge:molten_neutronium",
+    "amount": 90
+  },
+  "extraInput": {
+    "fluid": "mekanism:oxygen",
+    "amount": 90
+  },
+  "output": {
+    "tag": "forge:plates/neutronium"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "avaritia"
     },
-    "fluidInput": {
-        "tag": "forge:molten_neutronium",
-        "amount": 90
-    },
-    "extraInput": {
-        "fluid": "mekanism:oxygen",
-        "amount": 90
-    },
-    "output": {
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
         "tag": "forge:plates/neutronium"
-    },
-    "conditions": [
-        {
-            "type": "forge:not",
-            "value": {
-                "type": "forge:tag_empty",
-                "tag": "forge:plates/neutronium"
-            }
-        }
-    ]
+      }
+    }
+  ]
 }
